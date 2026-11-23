@@ -2356,7 +2356,10 @@ S52.T168               0.1602               0.6123               0.5697         
 ;
 $offmulti
 WND_VAR_T(AAA,SSS,TTT) = WND_VAR_T1(SSS,TTT,AAA);
-WND_VAR_T(IA,SSS,TTT)$((NOT SUM((S,T), WND_VAR_T(IA,S,T))) AND WNDFLH(IA)) = WND_VAR_T('DK1_OFF_OFF_Existing_RG2',SSS,TTT) ;
+* Areas with wind full-load hours but no profile get the DK1 offshore profile. The test depends on the area only, so it is made once per area rather than for every time step.
+LOOP(IA$((NOT SUM((S,T), WND_VAR_T(IA,S,T))) AND WNDFLH(IA)),
+   WND_VAR_T(IA,SSS,TTT) = WND_VAR_T('DK1_OFF_OFF_Existing_RG2',SSS,TTT);
+);
 WND_VAR_T1(SSS,TTT,AAA)=0;
 WND_VAR_T('AL_ONS_Existing_RG1',SSS,TTT)=WND_VAR_T('AL_VRE-ONS_SP199-HH150_RG1',SSS,TTT);
 WND_VAR_T('DE4-N_OFF_OFF_Existing_RG2',SSS,TTT)=WND_VAR_T('DE4-N_OFF_VRE-OFF_bottom_fixed_SP316-HH155_RG2',SSS,TTT);
